@@ -30,7 +30,7 @@
             <td th:text="${province.id}"></td>
             <td th:text="${province.code}"></td>
             <td th:text="${province.name}"></td>
-            <td th:text="${regionNames[province.id_region]}"></td>
+            <td th:text="${province.region.name}"></td>
             <td>
                 <!-- Botón para editar -->
                 <a th:href="@{/provinces/edit(id=${province.id})}" class="btn btn-primary btn-sm" th:text="#{msg.province.edit}"></a>

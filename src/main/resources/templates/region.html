@@ -17,6 +17,7 @@
       <th th:text="#{msg.region.id}"></th>
       <th th:text="#{msg.region.code}"></th>
       <th th:text="#{msg.region.name}"></th>
+      <th th:text="#{msg.region.imagen}"></th>
       <th th:text="#{msg.region.actions}"></th>
     </tr>
     </thead>
@@ -25,6 +26,13 @@
       <td th:text="${region.id}"></td>
       <td th:text="${region.code}"></td>
       <td th:text="${region.name}"></td>
+      <td>
+        <img th:if="${region.image != null}"
+             th:src="@{'/uploads/' + ${ region.image}}"
+             alt="Imagen de la región"
+             style="width: 100px; height: 100px; object-fit: cover;" />
+        <span th:if="${ region.image == null}" th:text="#{msg.region.noImage}"></span>
+      </td>
       <td>
         <!-- Botón para editar -->
         <a th:href="@{/regions/edit(id=${region.id})}"
